@@ -1,5 +1,7 @@
 # claude-skill-meter
 
+> **Archived.** This was an early prototype for tracking Claude Code tool usage. Claude Code now covers this natively: see `/usage`, `/skill-doctor` and `claude plugin details`.
+
 > **Observability for Claude Code skill invocations.**  
 > Know which skills burn the most tool calls — and what that costs you.
 
