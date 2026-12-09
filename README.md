@@ -1,5 +1,21 @@
 # claude-skill-meter
 
+> [!WARNING]
+> **This project is no longer maintained.** No fixes or new features are planned. Claude Code now covers this natively, so use these instead:
+>
+> | Tool | What it tells you |
+> |---|---|
+> | [`/usage`](https://code.claude.com/docs/en/costs) | Share of your recent usage attributed to skills, subagents, plugins and MCP servers, over the last 24 hours or 7 days. Needs a Pro, Max, Ultra, Team or Enterprise plan, and only counts sessions from the current machine. |
+> | [`/skill-doctor`](https://code.claude.com/docs/en/skills) | What each of your skills costs and how often it is used, including skills that were never invoked. |
+> | [`claude plugin details <name>`](https://code.claude.com/docs/en/plugins/measure) | Run from your shell: estimated always-on and on-invoke token cost of a plugin's skills and agents. |
+>
+> See [Measure plugin cost and usage](https://code.claude.com/docs/en/plugins/measure) for the full picture.
+>
+> **Known defects in v0.1.0, which will not be fixed:**
+>
+> - **The cost estimate has its rates swapped.** `bin/csm-report` prices `tool_input` at the input rate and `tool_response` at the output rate. It should be the other way round: the model writes `tool_input` (output tokens) and reads `tool_response` (input tokens). Don't rely on the dollar figure, including as the "lower bound" described below.
+> - **Skill names are not recorded.** `bin/csm-log` stores only the tool name and the input and output sizes, so the report cannot tell you which skill was responsible for any call.
+
 > **Observability for Claude Code skill invocations.**  
 > Know which skills burn the most tool calls — and what that costs you.
 
